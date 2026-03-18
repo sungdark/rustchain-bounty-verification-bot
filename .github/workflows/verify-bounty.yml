@@ -1,0 +1,18 @@
+name: Verify Bounty Claims
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Bounty Verification
+        uses: ./
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUSTCHAIN_NODE_URL: ${{ secrets.RUSTCHAIN_NODE_URL }}
+          TARGET_OWNER: 'Scottcjn'
+          RATE_PER_STAR: '1.0'
+          FOLLOW_BONUS: '5'

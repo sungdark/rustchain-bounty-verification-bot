@@ -1,0 +1,21 @@
+name: 'RustChain Bounty Verification Bot'
+description: 'Automatically verifies bounty star/follow claims on RustChain bounty issues
+inputs:
+  GITHUB_TOKEN:
+    description: 'GitHub token for API access
+    required: true
+  RUSTCHAIN_NODE_URL:
+    description: 'RustChain node API URL
+    required: true
+  TARGET_OWNER:
+    description: 'Target GitHub owner/org to check for stars'
+    default: 'Scottcjn
+  RATE_PER_STAR:
+    description: 'RTC rate per star'
+    default: '1.0'
+  FOLLOW_BONUS:
+    description: 'Bonus RTC for following'
+    default: '5'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
